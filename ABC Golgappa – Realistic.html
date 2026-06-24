@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ABC Golgappa – Mahoba, UP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --brown-dark: #3B1F08; --brown-mid: #6B3A15; --brown-light: #A0612A;
+      --yellow: #E8B000; --yellow-soft: #F5D87A; --yellow-pale: #FDF6E3;
+      --cream: #FEFBF4; --text: #2C1A06; --text-mid: #5C3D1A;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Baloo 2', 'Noto Sans Devanagari', sans-serif; background: var(--cream); color: var(--text); }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: var(--brown-dark);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 6%; height: 62px;
+      border-bottom: 2px solid rgba(232,176,0,0.2);
+    }
+    .nav-brand { color: var(--yellow); font-size: 1.2rem; font-weight: 800; text-decoration: none; }
+    .nav-brand span { color: #fff; font-weight: 400; font-size: 0.85rem; margin-left: 8px; opacity: 0.6; }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--yellow); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 24px; height: 2px; background: var(--yellow); border-radius: 2px; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: var(--brown-dark);
+      display: flex; align-items: center;
+      padding: 100px 6% 60px;
+    }
+    .hero-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; width: 100%; }
+    .hero-tag { font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--yellow); font-weight: 700; margin-bottom: 16px; }
+    .hero h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 800; color: #fff; line-height: 1.15; margin-bottom: 16px; }
+    .hero h1 em { color: var(--yellow); font-style: normal; }
+    .hero-sub { color: rgba(255,255,255,0.6); font-size: 1rem; line-height: 1.7; margin-bottom: 32px; }
+    .hero-contact {
+      display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px;
+    }
+    .contact-pill {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px; padding: 10px 18px;
+      color: rgba(255,255,255,0.8); font-size: 0.9rem; text-decoration: none;
+      transition: background 0.2s;
+    }
+    .contact-pill:hover { background: rgba(232,176,0,0.15); color: var(--yellow); }
+    .contact-pill .icon { font-size: 1.1rem; }
+
+    .hero-right {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(232,176,0,0.15);
+      border-radius: 20px; padding: 36px;
+    }
+    .hero-right h3 { color: var(--yellow); font-size: 1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 20px; }
+    .item-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+    .item-row {
+      display: flex; align-items: center; gap: 14px;
+      padding: 14px 16px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.07);
+    }
+    .item-em { font-size: 1.8rem; }
+    .item-name { color: #fff; font-weight: 700; font-size: 0.95rem; }
+    .item-desc { color: rgba(255,255,255,0.5); font-size: 0.8rem; margin-top: 2px; }
+    .item-badge {
+      margin-left: auto; background: rgba(232,176,0,0.15);
+      color: var(--yellow); font-size: 0.7rem; font-weight: 700;
+      padding: 3px 10px; border-radius: 20px; white-space: nowrap;
+      letter-spacing: 0.5px;
+    }
+
+    /* SECTIONS */
+    section { padding: 80px 6%; }
+    .sec-inner { max-width: 1100px; margin: 0 auto; }
+    .sec-tag { font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--brown-light); font-weight: 700; margin-bottom: 8px; }
+    .sec-title { font-size: clamp(1.6rem, 3.5vw, 2.4rem); font-weight: 800; color: var(--brown-dark); margin-bottom: 12px; line-height: 1.2; }
+    .sec-title em { color: var(--brown-light); font-style: normal; }
+    .sec-line { width: 40px; height: 3px; background: var(--yellow); border-radius: 3px; margin-bottom: 20px; }
+    .sec-body { font-size: 0.95rem; color: var(--text-mid); line-height: 1.75; max-width: 580px; }
+
+    /* ABOUT */
+    #about { background: #fff; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .about-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; }
+    .fact {
+      background: var(--yellow-pale); border-radius: 12px;
+      padding: 18px; border-top: 3px solid var(--yellow);
+    }
+    .fact-num { font-size: 1.8rem; font-weight: 800; color: var(--brown-dark); }
+    .fact-lbl { font-size: 0.78rem; color: var(--text-mid); font-weight: 600; margin-top: 2px; }
+    .about-img {
+      background: linear-gradient(160deg, var(--brown-dark) 0%, var(--brown-mid) 100%);
+      border-radius: 20px; height: 360px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 6rem;
+    }
+
+    /* PRODUCTS */
+    #products { background: var(--yellow-pale); }
+    .products-head { text-align: center; margin-bottom: 48px; }
+    .products-head .sec-line { margin: 0 auto 20px; }
+    .products-head .sec-body { margin: 0 auto; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px; max-width: 1100px; margin: 0 auto; }
+    .card {
+      background: #fff; border-radius: 18px;
+      overflow: hidden; border: 1px solid #E8D5B0;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 10px 32px rgba(74,44,10,0.13); }
+    .card-img {
+      height: 160px; display: flex; align-items: center; justify-content: center;
+      font-size: 4.5rem; position: relative;
+    }
+    .card-img.g { background: linear-gradient(135deg, #3B1F08, #6B3A15); }
+    .card-img.t { background: linear-gradient(135deg, #4A2810, #A0612A); }
+    .card-img.s { background: linear-gradient(135deg, #2C1A06, #5C3D1A); }
+    .hot-tag {
+      position: absolute; top: 12px; right: 12px;
+      background: var(--yellow); color: var(--brown-dark);
+      font-size: 0.65rem; font-weight: 800; padding: 3px 9px;
+      border-radius: 20px; letter-spacing: 1px; text-transform: uppercase;
+    }
+    .card-body { padding: 20px 22px; }
+    .card-name { font-size: 1.15rem; font-weight: 800; color: var(--brown-dark); margin-bottom: 6px; }
+    .card-text { font-size: 0.85rem; color: var(--text-mid); line-height: 1.65; margin-bottom: 14px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      background: var(--yellow-pale); color: var(--brown-mid);
+      font-size: 0.72rem; font-weight: 700; padding: 3px 10px;
+      border-radius: 20px; border: 1px solid #E8D5B0;
+    }
+
+    /* WHY */
+    #why { background: var(--brown-dark); }
+    .why-head { text-align: center; margin-bottom: 48px; }
+    .why-head .sec-title { color: #fff; }
+    .why-head .sec-tag { color: var(--yellow); }
+    .why-head .sec-line { margin: 0 auto 0; background: var(--yellow); }
+    .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; max-width: 1000px; margin: 0 auto; }
+    .why-item {
+      border: 1px solid rgba(232,176,0,0.15);
+      border-radius: 16px; padding: 28px 22px; text-align: center;
+    }
+    .why-ico { font-size: 2.2rem; margin-bottom: 12px; }
+    .why-name { color: var(--yellow); font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
+    .why-text { color: rgba(255,255,255,0.55); font-size: 0.82rem; line-height: 1.6; }
+
+    /* CONTACT */
+    #contact { background: var(--cream); }
+    .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; max-width: 1000px; margin: 0 auto; }
+    .cinfo-item { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 24px; }
+    .cinfo-icon { width: 42px; height: 42px; background: var(--yellow-pale); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; border: 1px solid #E8D5B0; }
+    .cinfo-lbl { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--brown-light); font-weight: 700; margin-bottom: 3px; }
+    .cinfo-val { font-size: 0.95rem; font-weight: 600; color: var(--brown-dark); }
+    .cinfo-val a { color: var(--brown-dark); text-decoration: none; }
+    .cinfo-val a:hover { color: var(--brown-light); }
+    .cta-box {
+      background: var(--brown-dark); border-radius: 16px; padding: 22px;
+      margin-top: 8px;
+    }
+    .cta-box p { color: rgba(255,255,255,0.65); font-size: 0.88rem; line-height: 1.6; }
+    .cta-box strong { color: var(--yellow); display: block; margin-bottom: 6px; font-size: 0.95rem; }
+
+    .cform { background: #fff; border-radius: 18px; padding: 32px; border: 1px solid #E8D5B0; }
+    .cform-title { font-size: 1.1rem; font-weight: 800; color: var(--brown-dark); margin-bottom: 22px; }
+    .fg { margin-bottom: 16px; }
+    label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--text-mid); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px; }
+    input, textarea, select {
+      width: 100%; padding: 10px 14px;
+      border: 1.5px solid #DDD0BC; border-radius: 10px;
+      font-family: inherit; font-size: 0.9rem; color: var(--text);
+      background: var(--cream); outline: none; transition: border-color 0.2s;
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--yellow); }
+    textarea { height: 100px; resize: vertical; }
+    .btn-send {
+      width: 100%; padding: 13px;
+      background: var(--brown-dark); color: var(--yellow);
+      font-size: 0.95rem; font-weight: 700; border: none;
+      border-radius: 10px; cursor: pointer; transition: background 0.2s;
+    }
+    .btn-send:hover { background: var(--brown-mid); }
+
+    /* FOOTER */
+    footer { background: var(--brown-dark); padding: 36px 6%; text-align: center; border-top: 1px solid rgba(232,176,0,0.15); }
+    .foot-name { color: var(--yellow); font-size: 1.2rem; font-weight: 800; margin-bottom: 8px; }
+    .foot-sub { color: rgba(255,255,255,0.4); font-size: 0.8rem; margin-bottom: 18px; }
+    .foot-links { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; margin-bottom: 18px; }
+    .foot-links a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+    .foot-links a:hover { color: var(--yellow); }
+    .foot-copy { color: rgba(255,255,255,0.2); font-size: 0.75rem; }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .hero-inner, .about-grid, .contact-wrap { grid-template-columns: 1fr; gap: 32px; }
+      .about-img { height: 200px; }
+      .nav-links { display: none; flex-direction: column; background: var(--brown-dark); position: absolute; top: 62px; left: 0; right: 0; padding: 16px 6%; gap: 14px; border-top: 1px solid rgba(232,176,0,0.1); }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="#home">ABC Golgappa <span>Mahoba, UP</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Menu</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="ham" onclick="document.getElementById('navLinks').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">📍 Mahoba, Uttar Pradesh</div>
+      <h1>Mahoba ka<br/><em>Asli Golgappa</em></h1>
+      <p class="hero-sub">
+        Golgappa, Aalu Tikiya aur Samosa — taaze masalon se roz tayar.
+        Saaf safai ke saath, ghar jaisi taste ke saath.
+      </p>
+      <div class="hero-contact">
+        <a href="tel:7288973475" class="contact-pill">
+          <span class="icon">📞</span> 7288973475
+        </a>
+        <a href="mailto:dkkumar973475@gmail.com" class="contact-pill">
+          <span class="icon">✉️</span> dkkumar973475@gmail.com
+        </a>
+        <div class="contact-pill" style="cursor:default;">
+          <span class="icon">🕐</span> Subah 9 baje – Raat 10 baje
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <h3>Hamara Menu</h3>
+      <ul class="item-list">
+        <li class="item-row">
+          <span class="item-em">🫙</span>
+          <div>
+            <div class="item-name">Golgappa (Paani Puri)</div>
+            <div class="item-desc">Khasta puri, taaza paani, imli chutney</div>
+          </div>
+          <span class="item-badge">Best Seller</span>
+        </li>
+        <li class="item-row">
+          <span class="item-em">🥔</span>
+          <div>
+            <div class="item-name">Aalu Tikiya</div>
+            <div class="item-desc">Crispy tikiya, hari-meethi chutney</div>
+          </div>
+          <span class="item-badge">Must Try</span>
+        </li>
+        <li class="item-row">
+          <span class="item-em">🥟</span>
+          <div>
+            <div class="item-name">Samosa</div>
+            <div class="item-desc">Khasta maida, masaledar aalu-matar</div>
+          </div>
+          <span class="item-badge">Classic</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-inner about-grid">
+    <div class="about-img">🫙</div>
+    <div>
+      <div class="sec-tag">Hamari Kahani</div>
+      <h2 class="sec-title">ABC Golgappa ke <em>baare mein</em></h2>
+      <div class="sec-line"></div>
+      <p class="sec-body">
+        Mahoba mein humara naam street food ka paryay ban gaya hai. Har puri mein
+        asli masalon ki khushboo, taaze paani ka swad aur saaf safai ka dhyan.
+        Hum sirf khana nahi, ek yaadgaar anubhav dete hain.
+      </p>
+      <p class="sec-body" style="margin-top:14px;">
+        Hamare ingredients roz taaze aate hain. Koi preservative nahi, koi compromise nahi.
+        Jo swad ghar yaad dilaye — wohi swad aapko yahan milega.
+      </p>
+      <div class="about-facts">
+        <div class="fact"><div class="fact-num">500+</div><div class="fact-lbl">Customers Rozana</div></div>
+        <div class="fact"><div class="fact-num">3</div><div class="fact-lbl">Asli Recipes</div></div>
+        <div class="fact"><div class="fact-num">100%</div><div class="fact-lbl">Taaza Ingredients</div></div>
+        <div class="fact"><div class="fact-num">Mahoba</div><div class="fact-lbl">Mein Famous</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="products-head">
+    <div class="sec-tag">Hamara Menu</div>
+    <h2 class="sec-title">Hamare <em>Swadisht Products</em></h2>
+    <div class="sec-line"></div>
+    <p class="sec-body">Teen asli recipes — chatpati, masaledar, bilkul fresh.</p>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-img g"><span>🫙</span><span class="hot-tag">Best Seller</span></div>
+      <div class="card-body">
+        <div class="card-name">Golgappa (Paani Puri)</div>
+        <p class="card-text">Khasta puri mein taaze aalu ki bhuraai, imli ka paani aur teekhi chutney. Ek bite mein poora swad.</p>
+        <div class="tags">
+          <span class="tag">🌶️ Teekha</span>
+          <span class="tag">💧 Meetha Paani bhi</span>
+          <span class="tag">✅ Fresh Daily</span>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img t"><span>🥔</span><span class="hot-tag">Must Try</span></div>
+      <div class="card-body">
+        <div class="card-name">Aalu Tikiya</div>
+        <p class="card-text">Bahar se crispy, andar se naram — upar se hari aur meethi chutney ke saath. Ghar jaisi taste.</p>
+        <div class="tags">
+          <span class="tag">🔥 Crispy</span>
+          <span class="tag">🫙 Chutney Ke Saath</span>
+          <span class="tag">🌿 Pure Veg</span>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img s"><span>🥟</span><span class="hot-tag">Classic</span></div>
+      <div class="card-body">
+        <div class="card-name">Samosa</div>
+        <p class="card-text">Khasta maida ki khandar mein masaledar aalu-matar. Garam garam samosa aur hari chutney — kabhi purani nahi padti ye jodi.</p>
+        <div class="tags">
+          <span class="tag">🥟 Khasta</span>
+          <span class="tag">🟢 Hari Chutney</span>
+          <span class="tag">🌿 Pure Veg</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <div class="sec-inner">
+    <div class="why-head">
+      <div class="sec-tag">Kyun Chunein</div>
+      <h2 class="sec-title" style="color:#fff;">ABC Golgappa Kyun <em style="color:var(--yellow)">Khaas Hai?</em></h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="why-ico">🌿</div>
+        <div class="why-name">100% Taaza</div>
+        <p class="why-text">Roz taaze ingredients. Koi preservative, koi compromise nahi.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-ico">👨‍🍳</div>
+        <div class="why-name">Asli Recipe</div>
+        <p class="why-text">Pushtaini masale aur recipes — wahi swad jo ghar yaad dilaye.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-ico">🧹</div>
+        <div class="why-name">Saaf Safai</div>
+        <p class="why-text">Puri safai ke saath khana tayyar. Swasth khao, khush raho.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-ico">🛵</div>
+        <div class="why-name">Home Delivery</div>
+        <p class="why-text">Mahoba mein ghar baithke order karein. Call ya message karein.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-inner">
+    <div style="margin-bottom:48px;">
+      <div class="sec-tag">Sampark Karein</div>
+      <h2 class="sec-title">Order ya <em>Baat Karein</em></h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="contact-wrap">
+      <div>
+        <div class="cinfo-item">
+          <div class="cinfo-icon">📞</div>
+          <div>
+            <div class="cinfo-lbl">Phone</div>
+            <div class="cinfo-val"><a href="tel:7288973475">7288973475</a></div>
+          </div>
+        </div>
+        <div class="cinfo-item">
+          <div class="cinfo-icon">✉️</div>
+          <div>
+            <div class="cinfo-lbl">Email</div>
+            <div class="cinfo-val"><a href="mailto:dkkumar973475@gmail.com">dkkumar973475@gmail.com</a></div>
+          </div>
+        </div>
+        <div class="cinfo-item">
+          <div class="cinfo-icon">📍</div>
+          <div>
+            <div class="cinfo-lbl">Address</div>
+            <div class="cinfo-val">Mahoba, Uttar Pradesh</div>
+          </div>
+        </div>
+        <div class="cinfo-item">
+          <div class="cinfo-icon">🕐</div>
+          <div>
+            <div class="cinfo-lbl">Timing</div>
+            <div class="cinfo-val">Subah 9 Baje – Raat 10 Baje</div>
+          </div>
+        </div>
+        <div class="cta-box">
+          <strong>🛵 Home Delivery Available</strong>
+          <p>Mahoba mein ghar baithke order karein. Call karein ya neeche form bharo.</p>
+        </div>
+      </div>
+      <div class="cform">
+        <div class="cform-title">Order / Message Bhejein</div>
+        <div class="fg"><label>Naam</label><input type="text" placeholder="Aapka naam..."/></div>
+        <div class="fg"><label>Phone</label><input type="tel" placeholder="Mobile number..."/></div>
+        <div class="fg">
+          <label>Kya Chahiye</label>
+          <select>
+            <option value="">-- Select karein --</option>
+            <option>Golgappa Order</option>
+            <option>Aalu Tikiya Order</option>
+            <option>Samosa Order</option>
+            <option>Mixed Order</option>
+            <option>Kuch Poochna Hai</option>
+          </select>
+        </div>
+        <div class="fg"><label>Details / Address</label><textarea placeholder="Quantity, address ya sawaal likhein..."></textarea></div>
+        <button class="btn-send" onclick="alert('Shukriya! Hum jald sampark karenge.\n\nPhone: 7288973475')">Order Send Karein →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-name">ABC Golgappa — Mahoba, UP</div>
+  <div class="foot-sub">📞 7288973475 &nbsp;|&nbsp; ✉️ dkkumar973475@gmail.com</div>
+  <div class="foot-links">
+    <a href="#home">Home</a><a href="#about">About</a>
+    <a href="#products">Menu</a><a href="#contact">Contact</a>
+  </div>
+  <div class="foot-copy">© 2025 ABC Golgappa, Mahoba, Uttar Pradesh</div>
+</footer>
+
+<script>
+  document.querySelectorAll('.nav-links a').forEach(a =>
+    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'))
+  );
+</script>
+</body>
+</html>
